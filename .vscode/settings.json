@@ -1,0 +1,10 @@
+{
+  "files.associations": {
+    "*.inc": "c",
+    "stm32c0xx_hal_conf.h": "c"
+  },
+  "editor.rulers": [120],
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "C_Cpp.default.cStandard": "gnu11"
+}
