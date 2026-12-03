@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "author": "Ali Ceylan",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "nucleo",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "smoke",
+      "top": -150,
+      "left": 360,
+      "attrs": {
+        "value": "190"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_smoke_pd",
+      "top": -60,
+      "left": 500,
+      "rotate": 90,
+      "attrs": {
+        "value": "47000"
+      }
+    },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc",
+      "top": 30,
+      "left": 360,
+      "attrs": {
+        "temperature": "24",
+        "beta": "3950"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_normal",
+      "top": 200,
+      "left": 380,
+      "attrs": {
+        "color": "green",
+        "label": "NORMAL"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alarm",
+      "top": 200,
+      "left": 450,
+      "attrs": {
+        "color": "red",
+        "label": "ALARM"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_fault",
+      "top": 200,
+      "left": 520,
+      "attrs": {
+        "color": "yellow",
+        "label": "FAULT"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led_normal",
+      "top": 290,
+      "left": 370,
+      "rotate": 90,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led_alarm",
+      "top": 290,
+      "left": 440,
+      "rotate": 90,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led_fault",
+      "top": 290,
+      "left": 510,
+      "rotate": 90,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 190,
+      "left": 600,
+      "attrs": {
+        "volume": "0.2"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_reset",
+      "top": 380,
+      "left": 400,
+      "attrs": {
+        "color": "blue",
+        "label": "ALARM RESET",
+        "key": "r"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "$serialMonitor:TX",
+      "nucleo:PA3",
+      "",
+      []
+    ],
+    [
+      "$serialMonitor:RX",
+      "nucleo:PA2",
+      "",
+      []
+    ],
+    [
+      "r_smoke_pd:1",
+      "nucleo:PA0",
+      "orange",
+      []
+    ],
+    [
+      "r_smoke_pd:2",
+      "nucleo:GND.2",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PB3",
+      "r_led_normal:1",
+      "green",
+      []
+    ],
+    [
+      "r_led_normal:2",
+      "led_normal:A",
+      "green",
+      []
+    ],
+    [
+      "led_normal:C",
+      "nucleo:GND.4",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PB4",
+      "r_led_alarm:1",
+      "red",
+      []
+    ],
+    [
+      "r_led_alarm:2",
+      "led_alarm:A",
+      "red",
+      []
+    ],
+    [
+      "led_alarm:C",
+      "nucleo:GND.4",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PB5",
+      "r_led_fault:1",
+      "gold",
+      []
+    ],
+    [
+      "r_led_fault:2",
+      "led_fault:A",
+      "gold",
+      []
+    ],
+    [
+      "led_fault:C",
+      "nucleo:GND.4",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PA7",
+      "buzzer:2",
+      "magenta",
+      []
+    ],
+    [
+      "buzzer:1",
+      "nucleo:GND.5",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PA8",
+      "btn_reset:1.l",
+      "blue",
+      []
+    ],
+    [
+      "btn_reset:2.l",
+      "nucleo:GND.6",
+      "black",
+      []
+    ],
+    [
+      "smoke:VCC",
+      "nucleo:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "smoke:GND",
+      "nucleo:GND.1",
+      "black",
+      []
+    ],
+    [
+      "smoke:SIG",
+      "nucleo:PA0",
+      "orange",
+      []
+    ],
+    [
+      "ntc:VCC",
+      "nucleo:3V3.2",
+      "red",
+      []
+    ],
+    [
+      "ntc:GND",
+      "nucleo:GND.3",
+      "black",
+      []
+    ],
+    [
+      "ntc:OUT",
+      "nucleo:PA1",
+      "violet",
+      []
+    ]
+  ],
+  "serialMonitor": {
+    "display": "terminal",
+    "newline": "crlf"
+  },
+  "dependencies": {}
+}

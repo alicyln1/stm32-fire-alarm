@@ -1,0 +1,68 @@
+# Wokwi automation scenario - runs the REAL firmware in the simulator.
+#   wokwi-cli --scenario test/wokwi/alarm_reset.test.yaml --timeout 60000 .
+name: 'Smoke alarm: 3-sample confirmation, latching and button reset'
+version: 1
+author: 'Ali Ceylan'
+
+steps:
+  # 1) Boot and normal operation
+  - wait-serial: 'Fire Detection & Alarm Controller'
+  - wait-serial: 'NORMAL | SMOKE'
+
+  # 2) False alarm rejection: smoke above threshold for only ~2 samples
+  - set-control:
+      part-id: smoke
+      name: position
+      value: 0.8
+  - wait-serial: '1/3'
+  - wait-serial: '2/3'
+  - set-control:
+      part-id: smoke
+      name: position
+      value: 0.2
+  - wait-serial: 'NORMAL | SMOKE  6'
+
+  # 3) Real alarm: threshold exceeded on 3 consecutive samples
+  - set-control:
+      part-id: smoke
+      name: position
+      value: 0.8
+  - wait-serial: '>> ALARM RAISED (cause: SMOKE)'
+
+  # 4) Reset while the condition is still active -> rejected
+  - set-control:
+      part-id: btn_reset
+      name: pressed
+      value: 1
+  - wait-serial: 'RESET BUTTON: REJECTED (condition still active)'
+  - set-control:
+      part-id: btn_reset
+      name: pressed
+      value: 0
+
+  # 5) Smoke clears, but the alarm stays latched
+  - set-control:
+      part-id: smoke
+      name: position
+      value: 0.2
+  - wait-serial: 'ALARM  | SMOKE  6'
+
+  # 6) Reset after the condition is gone -> accepted, back to NORMAL
+  - set-control:
+      part-id: btn_reset
+      name: pressed
+      value: 1
+  - wait-serial: 'RESET BUTTON: ACCEPTED'
+  - set-control:
+      part-id: btn_reset
+      name: pressed
+      value: 0
+  - wait-serial: '>> STATE -> NORMAL'
+
+  # 7) Smoke line open (0 V) -> sensor fault
+  - set-control:
+      part-id: smoke
+      name: position
+      value: 0
+  - wait-serial: '>> SENSOR SMOKE FAULT (OPEN)'
+  - wait-serial: '>> STATE -> FAULT'
