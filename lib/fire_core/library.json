@@ -1,0 +1,10 @@
+{
+  "name": "fire_core",
+  "version": "1.0.0",
+  "description": "Hardware independent fire alarm logic: sensor evaluation, alarm state machine, indicator patterns, telemetry formatting.",
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  },
+  "platforms": "*"
+}
