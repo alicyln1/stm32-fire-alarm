@@ -10,8 +10,8 @@ jobs:
     name: Unit tests (host)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install PlatformIO
@@ -26,12 +26,12 @@ jobs:
       matrix:
         env: [wokwi, nucleo_c031c6, nucleo_c031c6_demo]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache@v4
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
         with:
           path: ~/.platformio
           key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install PlatformIO
@@ -39,34 +39,10 @@ jobs:
       - name: Build
         run: pio run -e ${{ matrix.env }}
       - name: Upload firmware
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: firmware-${{ matrix.env }}
           path: |
             .pio/build/${{ matrix.env }}/firmware.elf
             .pio/build/${{ matrix.env }}/firmware.bin
 
-  simulation:
-    name: Wokwi end-to-end scenario
-    needs: firmware
-    runs-on: ubuntu-latest
-    env:
-      WOKWI_CLI_TOKEN: ${{ secrets.WOKWI_CLI_TOKEN }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        if: env.WOKWI_CLI_TOKEN != ''
-        with:
-          name: firmware-wokwi
-          path: .pio/build/wokwi
-      - name: Run scenario on the real firmware
-        if: env.WOKWI_CLI_TOKEN != ''
-        uses: wokwi/wokwi-ci-action@v1
-        with:
-          token: ${{ secrets.WOKWI_CLI_TOKEN }}
-          path: .
-          timeout: 40000
-          scenario: test/wokwi/alarm_reset.test.yaml
-      - name: Skipped (no WOKWI_CLI_TOKEN secret)
-        if: env.WOKWI_CLI_TOKEN == ''
-        run: echo "Add the WOKWI_CLI_TOKEN repository secret to enable the simulation test."

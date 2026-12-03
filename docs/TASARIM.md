@@ -291,7 +291,7 @@ pio test -e native
 | `test_output` | LED desenleri, temporal-3 buzzer, telemetri formatı, buffer taşması güvenliği | 14 |
 | `test_scenario` | 120 sn'lik senaryonun tamamı saniye saniye. Ölçüm hattı ve durum makinesi firmware'deki gibi bağlı. | 3 |
 
-Testler GitHub Actions'ta her push'ta çalışıyor ve üç firmware varyantı da derleniyor (`.github/workflows/ci.yml`). Repo ayarlarında `WOKWI_CLI_TOKEN` secret'ı tanımlıysa Wokwi senaryo testi de CI'da koşuyor.
+Testler GitHub Actions'ta her push'ta çalışıyor ve üç firmware varyantı da derleniyor (`.github/workflows/ci.yml`). Wokwi senaryo testi kişisel bir API token'ı gerektirdiği için yerelde `wokwi-cli` ile çalıştırılıyor (bkz. README).
 
 ### 8.2 Simülasyon (Wokwi)
 
