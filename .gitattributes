@@ -1,0 +1,2 @@
+# Generated lookup tables are C source (not Pawn)
+*.inc linguist-language=C
