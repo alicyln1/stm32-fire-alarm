@@ -31,6 +31,21 @@ Ek olarak: IWDG watchdog, `__WFI` ile düşük güç bekleme (gerçek donanımda
 
 ---
 
+## Simülasyon Görüntüleri
+
+Aşağıdaki görüntüler, derlenen firmware'in (`pio run -e wokwi`) Wokwi simülatöründe çalıştırılmasıyla alındı. Üst kısımda devre, alt kısımda UART çıktısı görünüyor. Duman seviyesi potansiyometre ile değiştiriliyor (bkz. [simülasyon notu](#wokwi-simülasyonu)).
+
+| | |
+|:---:|:---:|
+| **1. Normal:** Yeşil LED yanıyor, ölçümler saniyede bir raporlanıyor. | **2. Alarm:** Duman eşiği art arda 3 ölçümde aşıldı (1/3 → 2/3 → 3/3). Kırmızı LED yanıp sönüyor, buzzer çalıyor. |
+| <img src="docs/images/sim_1_normal.jpg" width="400"> | <img src="docs/images/sim_2_alarm.jpg" width="400"> |
+| **3. Reset reddedildi:** Duman hâlâ yüksekken butona basıldı. Sistem alarmda kalıyor. | **4. Reset kabul edildi:** Duman düştü ama sistem butona basılana kadar alarmda kaldı (mandallı alarm). Reset sonrası normale döndü. |
+| <img src="docs/images/sim_3_reset_rejected.jpg" width="400"> | <img src="docs/images/sim_4_reset_accepted.jpg" width="400"> |
+| **5. Sensör arızası:** Duman hattı 0 V'a düştü (kablo kopması). Sarı LED yanıp sönüyor, durum `FAULT`. | |
+| <img src="docs/images/sim_5_fault.jpg" width="400"> | |
+
+---
+
 ## Donanım
 
 | Bileşen | Bağlantı |
@@ -146,9 +161,3 @@ Wokwi simülasyonundan alınan gerçek çıktı. Duman eşik üstüne çıkarıl
 [    7] >> STATE -> NORMAL
 [    8] NORMAL | SMOKE  660 mV raw= 819 OK      0/3 | TEMP  24.0 C raw=2093 OK      0/3
 ```
-
----
-
-## Lisans
-
-MIT, bkz. [LICENSE](LICENSE).
